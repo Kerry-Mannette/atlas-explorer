@@ -8,7 +8,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --browsers=ChromeHeadless",
-    "test:api": "node --test server/countries.test.mjs"
+    "test:api": "node --test server/countries.test.mjs server/vercel-api.test.mjs"
   },
   "prettier": {
     "printWidth": 100,

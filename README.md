@@ -69,3 +69,16 @@ server/
 The Node server makes authenticated GET requests to `https://api.restcountries.com/countries/v5`. Keep `REST_COUNTRIES_API_KEY` in `.env` or your hosting provider's server-side secret settings; never put it in Angular source or a `NEXT_PUBLIC`/client-exposed variable. `.env` is ignored by Git. Revoke and replace any key that has been shared publicly. The only persisted user data is the favourites collection in `localStorage` under `atlas-explorer-favourites`. Clearing browser site data removes it.
 
 For production deployment, deploy the Angular app and proxy together or configure the hosting platform to route `/api/*` to the Node server. Add an appropriate rate limit before exposing the proxy publicly.
+
+## Deploy on Vercel
+
+The `api/countries` functions serve `/api/countries` and `/api/countries/:id`; `vercel.json` also routes Angular page URLs back to the app shell. In Vercel project settings, add `REST_COUNTRIES_API_KEY` as an Environment Variable for Production and Preview, then redeploy. Do not set `PORT` or run `npm run start:api` on Vercel.
+
+From the project directory, deploy with the Vercel CLI:
+
+```powershell
+npx vercel
+npx vercel --prod
+```
+
+`npm install` and `npm run build` alone do not deploy the site. Locally, run `npm run start:api` and `npm start` in separate terminals.
