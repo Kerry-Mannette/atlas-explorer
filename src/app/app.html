@@ -1,0 +1,22 @@
+<div class="app-shell">
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="Atlas home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>atlas<span class="brand-light">.explore</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Explore</a>
+      <a routerLink="/favourites" routerLinkActive="active">My collection</a>
+    </nav>
+    <span class="header-note">
+      <i class="fa-solid fa-map-location-dot status-map-icon" aria-hidden="true"></i>
+      Your world, in one place
+    </span>
+  </header>
+  <main>
+    <router-outlet />
+  </main>
+  <footer class="site-footer">
+    <span>© {{ currentYear }} Atlas Explorer</span>
+  </footer>
+</div>

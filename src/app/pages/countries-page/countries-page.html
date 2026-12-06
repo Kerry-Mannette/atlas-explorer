@@ -1,0 +1,184 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CLOSER TO EVERYWHERE</div>
+      <h1>The world is<br />waiting <em>for you.</em></h1>
+      <p>Discover the places, people and details that make every country one of a kind.</p>
+      <a class="text-link" href="#country-browser">Start exploring <span aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></span></a>
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of the globe with a location pin">
+      <svg class="globe-art" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="globe-surface" cx="38%" cy="34%" r="70%">
+            <stop offset="0%" stop-color="#c1dec4" />
+            <stop offset="70%" stop-color="#81b393" />
+            <stop offset="100%" stop-color="#5f9272" />
+          </radialGradient>
+          <clipPath id="globe-clip">
+            <circle cx="156" cy="146" r="101" />
+          </clipPath>
+        </defs>
+        <ellipse class="globe-orbit" cx="156" cy="146" rx="137" ry="91" transform="rotate(-30 156 146)" />
+        <ellipse class="globe-orbit globe-orbit-alt" cx="156" cy="146" rx="137" ry="91" transform="rotate(48 156 146)" />
+        <circle class="globe-sphere" cx="156" cy="146" r="101" />
+        <g clip-path="url(#globe-clip)">
+          <ellipse class="globe-grid" cx="156" cy="146" rx="40" ry="101" />
+          <ellipse class="globe-grid" cx="156" cy="146" rx="75" ry="101" />
+          <path class="globe-grid" d="M55 146h202M68 109c52 27 124 27 176 0M68 183c52-27 124-27 176 0" />
+          <path class="globe-land" d="m76 91 10-13 18-3 12 7 11 2 7 12-9 10-3 13-12 8-7 14-11-3-7-13-10-5-7-13 5-9z" />
+          <path class="globe-land" d="m115 143 15-2 12 8-4 12 5 10-8 12-4 18-9 15-8-10 2-16-9-13 5-13-5-9z" />
+          <path class="globe-land" d="m155 93 9-7 13 3 6 8-8 7-14-1z" />
+          <path class="globe-land" d="m165 111 15 3 9 10-3 13 7 12-7 16-7 15-11-5-8-15-8-14 4-13-4-10z" />
+          <path class="globe-land" d="m182 91 16-10 18 3 12 8 17 2 8 10-8 9-15-2-10 8-15-3-11 7-13-8-12-2-4-10z" />
+        </g>
+        <g class="pin-motion">
+          <g class="globe-pin" transform="translate(193 119)">
+            <path d="M0 27s-18-15.5-18-27a18 18 0 1 1 36 0c0 11.5-18 27-18 27Z" />
+            <circle class="globe-pin-core" cy="0" r="5" />
+          </g>
+        </g>
+        <path class="illustration-spark" d="m307 43 2 8 8 2-8 2-2 8-2-8-8-2 8-2z" />
+        <path class="illustration-spark illustration-spark-alt" d="m39 235 2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+        <text class="art-caption" x="257" y="215">
+          <tspan x="257">ONE PLANET</tspan>
+          <tspan x="257" dy="12">MANY STORIES</tspan>
+        </text>
+      </svg>
+    </div>
+    <div class="hero-bottom"><span>01 — 195</span><span>COUNTRIES TO DISCOVER</span></div>
+  </div>
+</section>
+
+<section id="country-browser" class="browser-section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE COUNTRY INDEX</div>
+      <h2>Find your next <em>somewhere.</em></h2>
+    </div>
+    <p class="section-description">A world of wonder, one country at a time.</p>
+  </div>
+
+  <div class="toolbar">
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <span class="sr-only">Search countries</span>
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="resetPage()"
+        placeholder="Search a country..."
+        aria-controls="country-grid"
+      />
+    </label>
+    <label class="filter-label" for="region-filter">REGION</label>
+    <select id="region-filter" [(ngModel)]="selectedRegion" (ngModelChange)="resetPage()">
+      @for (region of regions; track region) {
+        <option [value]="region">{{ region }}</option>
+      }
+    </select>
+    @if (!loading && !errorMessage) {
+      <span class="result-count">{{ filteredCountries.length }} places</span>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="state-panel" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <h3>Gathering the globe</h3><p>Just a moment while we bring the world to you.</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="state-panel error-panel" role="alert">
+      <span class="state-icon" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span><h3>Our map is taking a moment</h3><p>{{ errorMessage }}</p>
+      <button class="button button-dark" type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (!filteredCountries.length) {
+    <div class="state-panel empty-panel">
+      <span class="state-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><h3>No places found</h3>
+      <p>Try a different country name or choose another region.</p>
+      <button class="button button-outline" type="button" (click)="searchTerm = ''; selectedRegion = 'All regions'">Clear filters</button>
+    </div>
+  } @else {
+    <div id="country-grid" class="country-grid">
+      @for (country of visibleCountries; track country.id) {
+        <a class="country-card" [routerLink]="['/country', country.id]">
+          <div class="flag-wrap">
+            @if (country.flags.svg || country.flags.png) {
+              <img [src]="country.flags.svg || country.flags.png" [alt]="country.flags.alt || 'Flag of ' + country.name.common" loading="lazy" />
+            } @else {
+              <span class="flag-placeholder" role="img" [attr.aria-label]="'Flag unavailable for ' + country.name.common">Flag unavailable</span>
+            }
+            @if (isFavourite(country)) { <span class="saved-badge" aria-label="In your collection"><i class="fa-solid fa-heart" aria-hidden="true"></i></span> }
+          </div>
+          <div class="card-content">
+            <div class="card-region">{{ country.region || 'World' }}</div>
+            <h3>{{ country.name.common }}</h3>
+            <div class="card-meta"><span>CAPITAL</span><strong>{{ country.capital?.[0] || '—' }}</strong></div>
+            <div class="card-meta"><span>POPULATION</span><strong>{{ country.population | number }}</strong></div>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </div>
+        </a>
+      }
+    </div>
+    <div class="pagination-footer">
+      <p class="results-summary" aria-live="polite" aria-atomic="true">
+        Showing <strong>{{ firstVisibleResult }}–{{ lastVisibleResult }}</strong> of
+        <strong>{{ filteredCountries.length }}</strong> places
+      </p>
+      @if (totalPages > 1) {
+        <nav class="pagination" aria-label="Country list pages">
+          <button
+            class="pagination-button"
+            type="button"
+            aria-label="Previous page"
+            [disabled]="currentPage === 1"
+            (click)="goToPage(currentPage - 1)"
+          >
+            <span aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span><span class="pagination-label">Previous</span>
+          </button>
+          <div class="pagination-pages">
+            @if (pageNumbers.length && pageNumbers[0] > 1) {
+              <button class="pagination-page" type="button" aria-label="Page 1" (click)="goToPage(1)">1</button>
+              @if (pageNumbers[0] > 2) {
+                <span class="pagination-ellipsis" aria-hidden="true">…</span>
+              }
+            }
+            @for (pageNumber of pageNumbers; track $index) {
+              <button
+                class="pagination-page"
+                type="button"
+                [attr.aria-label]="'Page ' + pageNumber"
+                [attr.aria-current]="pageNumber === currentPage ? 'page' : null"
+                (click)="goToPage(pageNumber)"
+              >
+                {{ pageNumber }}
+              </button>
+            }
+            @if (pageNumbers.length && pageNumbers[pageNumbers.length - 1] < totalPages) {
+              @if (pageNumbers[pageNumbers.length - 1] < totalPages - 1) {
+                <span class="pagination-ellipsis" aria-hidden="true">…</span>
+              }
+              <button
+                class="pagination-page"
+                type="button"
+                [attr.aria-label]="'Page ' + totalPages"
+                [attr.aria-current]="totalPages === currentPage ? 'page' : null"
+                (click)="goToPage(totalPages)"
+              >
+                {{ totalPages }}
+              </button>
+            }
+          </div>
+          <button
+            class="pagination-button"
+            type="button"
+            aria-label="Next page"
+            [disabled]="currentPage === totalPages"
+            (click)="goToPage(currentPage + 1)"
+          >
+            <span class="pagination-label">Next</span><span aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+        </nav>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,156 @@
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  height: 4.5rem;
+  padding: 0 clamp(1.5rem, 6vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  background: rgba(255, 255, 255, .94);
+  border-bottom: .0625rem solid var(--line);
+  backdrop-filter: blur(.875rem);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -.0375rem;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 1.9375rem;
+  height: 1.9375rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--green-dark);
+  border-radius: .5625rem;
+  font-family: Georgia, serif;
+  font-size: 1.125rem;
+  box-shadow: 0 .25rem .625rem rgba(24, 61, 48, .16);
+}
+.brand-light {
+  color: #75847c;
+  font-weight: 500;
+}
+.main-nav {
+  height: 100%;
+  display: flex;
+  gap: 1.875rem;
+}
+.main-nav a {
+  position: relative;
+  display: grid;
+  align-items: center;
+  color: #68776f;
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+.main-nav a:hover, .main-nav a.active {
+  color: var(--green);
+}
+.main-nav a.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -.0625rem;
+  left: 0;
+  height: .125rem;
+  background: #3d8061;
+  content: '';
+}
+.header-note {
+  margin-left: auto;
+  color: #6e7c74;
+  font-size: .75rem;
+}
+.status-map-icon {
+  margin-right: .375rem;
+  color: #55a275;
+  font-size: .875rem;
+  line-height: 1;
+  vertical-align: -.0625rem;
+}
+main {
+  flex: 1;
+}
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem clamp(1.5rem, 4vw, 4rem);
+  color: #79867f;
+  background: #fff;
+  border-top: .0625rem solid var(--line);
+  font-size: .6875rem;
+  text-align: center;
+}
+.site-footer a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 37.5rem) {
+  .site-header {
+    height: 4rem;
+    gap: 1.125rem;
+    padding: 0 1rem;
+  }
+  .brand {
+    gap: .4375rem;
+    font-size: 1rem;
+  }
+  .brand-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1rem;
+  }
+  .main-nav {
+    gap: .875rem;
+  }
+  .main-nav a {
+    font-size: .6875rem;
+  }
+  .header-note {
+    display: none;
+  }
+  .site-footer {
+    flex-direction: column;
+    gap: .4375rem;
+    padding: 1rem;
+    font-size: .625rem;
+  }
+}
+@media (max-width: 22.5rem) {
+  .site-header {
+    gap: .625rem;
+    padding-right: .75rem;
+    padding-left: .75rem;
+  }
+  .brand {
+    gap: .375rem;
+    font-size: .875rem;
+  }
+  .brand-mark {
+    width: 1.625rem;
+    height: 1.625rem;
+    font-size: .9375rem;
+  }
+  .main-nav {
+    gap: .5625rem;
+  }
+  .main-nav a {
+    font-size: .625rem;
+  }
+}

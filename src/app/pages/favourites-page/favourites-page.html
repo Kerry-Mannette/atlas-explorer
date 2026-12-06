@@ -1,0 +1,91 @@
+<section class="collection-page">
+  <div class="collection-heading">
+    <div>
+      <div class="eyebrow">YOUR PERSONAL ATLAS</div>
+      <h1>A collection of <em>places.</em></h1>
+      <p>Keep the countries that inspire you close. Your collection lives only in this browser.</p>
+    </div>
+    <div class="collection-mark" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+  </div>
+
+  <div class="collection-layout">
+    <section class="saved-section" aria-labelledby="saved-title">
+      <div class="list-heading">
+        <div><div class="eyebrow">SAVED FOR LATER</div><h2 id="saved-title">Your collection</h2></div>
+        <span class="local-badge"><span></span> LOCAL ONLY</span>
+      </div>
+      @if (feedback) { <div class="success-message" role="status"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ feedback }}</div> }
+      @if (countriesError) { <p class="notice-message" role="status">{{ countriesError }}</p> }
+
+      @if ((favouriteItems$ | async); as favouriteItems) {
+        @if (favouriteItems.length) {
+          <div class="favourite-list">
+            @for (favourite of favouriteItems; track favourite.countryCode) {
+              <article class="favourite-card">
+                <div class="favourite-flag">
+                  @if (getCountryFlag(favourite.countryCode); as flagUrl) {
+                    <img [src]="flagUrl" [alt]="'Flag of ' + favourite.countryName" />
+                  } @else { <span aria-hidden="true"><i class="fa-solid fa-flag"></i></span> }
+                </div>
+                <div class="favourite-info">
+                  <span class="favourite-nickname">{{ favourite.nickname }}</span>
+                  <h3>{{ favourite.countryName }}</h3>
+                  @if (favourite.reason) { <p>{{ favourite.reason }}</p> }
+                </div>
+                <button class="remove-button" type="button" (click)="remove(favourite)" [attr.aria-label]="'Remove ' + favourite.countryName">Remove</button>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="collection-empty">
+            <span class="empty-heart" aria-hidden="true"><i class="fa-regular fa-heart"></i></span>
+            <h3>Your collection starts here.</h3>
+            <p>Add a country you love, dream about, or hope to visit someday.</p>
+          </div>
+        }
+      }
+    </section>
+
+    <aside class="form-panel">
+      <div class="eyebrow">ADD A NEW PLACE</div>
+      <h2>Make it <em>yours.</em></h2>
+      <p class="form-intro">Save a country with your own nickname and a note on why it matters.</p>
+      @if (countriesError) {
+        <button class="button button-outline" type="button" (click)="loadCountries()">Retry loading countries</button>
+      }
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="country">Country <span>*</span></label>
+        <select id="country" formControlName="countryCode" aria-required="true">
+          <option value="" disabled>{{ loadingCountries ? 'Loading countries…' : 'Choose a country' }}</option>
+          @for (country of countries; track country.id) {
+            <option [value]="country.id">{{ country.name.common }}</option>
+          }
+        </select>
+        @if (form.controls.countryCode.touched && form.controls.countryCode.invalid) {
+          <small class="field-error">Please choose a country.</small>
+        }
+
+        <label for="nickname">Your nickname <span>*</span></label>
+        <input id="nickname" formControlName="nickname" type="text" maxlength="32" placeholder="e.g. My someday place" aria-required="true" />
+        @if (form.controls.nickname.touched && form.controls.nickname.hasError('required')) {
+          <small class="field-error">A nickname is required.</small>
+        } @else if (form.controls.nickname.touched && form.controls.nickname.hasError('minlength')) {
+          <small class="field-error">Use at least 2 characters.</small>
+        } @else if (form.controls.nickname.touched && form.controls.nickname.hasError('maxlength')) {
+          <small class="field-error">Keep your nickname under 32 characters.</small>
+        }
+
+        <label for="reason">Why this place? <span class="optional">(optional)</span></label>
+        <textarea id="reason" formControlName="reason" rows="3" maxlength="200" placeholder="A memory, a dream, a little inspiration..."></textarea>
+        @if (form.controls.reason.touched && form.controls.reason.hasError('maxlength')) {
+          <small class="field-error">Keep your note under 200 characters.</small>
+        }
+        @if (saveErrorMessage) { <p class="field-error" role="alert">{{ saveErrorMessage }}</p> }
+        <button class="button button-dark submit-button" type="submit" [disabled]="loadingCountries || !!countriesError">
+          Save to my collection <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+        <div class="privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private to this browser. Nothing is sent or synced.</div>
+      </form>
+    </aside>
+  </div>
+</section>

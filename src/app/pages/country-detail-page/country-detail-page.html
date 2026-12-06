@@ -1,0 +1,55 @@
+<section class="detail-page">
+  <a class="back-link" routerLink="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> &nbsp; Back to all countries</a>
+  @if (loading) {
+    <div class="detail-state" role="status"><span class="spinner"></span><p>Loading country details…</p></div>
+  } @else if (errorMessage) {
+    <div class="detail-state" role="alert">
+      <span class="state-icon" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span><h2>Country unavailable</h2><p>{{ errorMessage }}</p>
+      <button class="button button-dark" type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (country) {
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <div class="eyebrow">{{ country.region }} <span aria-hidden="true">/</span> {{ country.subregion || 'A place of its own' }}</div>
+        <h1>{{ country.name.common }}</h1>
+        <p class="official-name">{{ country.name.official }}</p>
+        <div class="detail-stats">
+          <div><span>POPULATION</span><strong>{{ country.population | number }}</strong></div>
+          <div><span>CAPITAL</span><strong>{{ country.capital?.join(', ') || 'Not listed' }}</strong></div>
+          <div><span>CONTINENT</span><strong>{{ country.continents?.join(', ') || country.region }}</strong></div>
+        </div>
+      </div>
+      <div class="detail-flag">
+        @if (country.flags.svg || country.flags.png) {
+          <img [src]="country.flags.svg || country.flags.png" [alt]="country.flags.alt || 'Flag of ' + country.name.common" />
+        } @else {
+          <span class="flag-placeholder" role="img" [attr.aria-label]="'Flag unavailable for ' + country.name.common">Flag unavailable</span>
+        }
+      </div>
+    </div>
+    <div class="detail-columns">
+      <section class="detail-card">
+        <div class="eyebrow">A CLOSER LOOK</div><h2>Country essentials</h2>
+        <dl>
+          <div><dt>Official name</dt><dd>{{ country.name.official }}</dd></div>
+          <div><dt>Country codes</dt><dd>{{ country.cca2 || '—' }} <span class="code-divider">/</span> {{ country.cca3 || '—' }}</dd></div>
+          <div><dt>Currency</dt><dd>{{ currencyNames }} <span class="muted">({{ currencySymbols }})</span></dd></div>
+          <div><dt>Languages</dt><dd>{{ languages }}</dd></div>
+          <div><dt>Time zones</dt><dd>{{ country.timezones?.join(', ') || 'Not listed' }}</dd></div>
+          <div><dt>Land borders</dt><dd>{{ borderNames }}</dd></div>
+        </dl>
+      </section>
+      <aside class="detail-aside">
+        <div class="aside-note">
+          <span class="aside-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <div class="eyebrow">KEEP EXPLORING</div>
+          <p>Every place has a story. Add {{ country.name.common }} to your personal collection and keep it close.</p>
+          <a class="button button-dark button-link" routerLink="/favourites">Save to my collection <span aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+        </div>
+        @if (country.maps?.googleMaps) {
+          <a class="map-link" [href]="country.maps?.googleMaps" target="_blank" rel="noopener noreferrer">Explore on Google Maps <span aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+        }
+      </aside>
+    </div>
+  }
+</section>
